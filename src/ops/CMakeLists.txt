@@ -104,6 +104,11 @@ if(_ninfer_ops_architecture_count GREATER 1)
   endif()
   if(NINFER_ARCH_VOLTA)
     ninfer_ops_route_family(sm70 70-real "/linear/sm70/[^/]+\\.cu$")
+    # The QPN tensor-core units carry sm_70 m8n8k4 PTX, unlike the PTX-free sm70 SIMT units, so
+    # they are only ever compiled for 70-real (never a build's first architecture). They are added
+    # to ninfer_ops only when NINFER_ARCH_VOLTA (nvfp4/sources.cmake), so this family exists then.
+    ninfer_ops_route_family(nvfp4_qpn 70-real
+      "/nvfp4/nvfp4_volta_qpn_gemm\\.cu$|/nvfp4/nvfp4_volta_batch\\.cu$|/nvfp4/nvfp4_prepack_sm70\\.cu$")
   else()
     list(GET NINFER_ARCHITECTURES 0 _ninfer_ops_first_architecture)
     ninfer_ops_route_family(sm70 "${_ninfer_ops_first_architecture}-real"

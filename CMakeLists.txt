@@ -119,7 +119,7 @@ endif()
 # Ampere (80, 86, 89) and Blackwell (120a). Host code asks a device's tier at run time; device code
 # selects instructions by __CUDA_ARCH__ (NINFER_SM70_DEVICE, NINFER_SM75_DEVICE).
 if(NINFER_ARCH_VOLTA)
-  add_compile_definitions(NINFER_TIER_VOLTA=1)
+  add_compile_definitions(NINFER_TIER_VOLTA=1 NINFER_VOLTA_BUILD=1)
 endif()
 if(NINFER_ARCH_TURING)
   add_compile_definitions(NINFER_TIER_TURING=1)

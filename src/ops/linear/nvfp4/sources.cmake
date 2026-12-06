@@ -27,3 +27,15 @@ if(TARGET ninfer_nvfp4_non_rdc)
     "${CMAKE_CURRENT_LIST_DIR}/nvfp4_w4a4_tma.cu"
   )
 endif()
+
+# SM70 NVFP4 tensor-core QPN decode route: the small-T QPN2 kernel, its batch (contiguous-output,
+# prepacked) sibling, and the load-time permutation that produces the QPN weight image. They carry
+# sm_70 m8n8k4 PTX, so they are added only when 70 is a build architecture; in a multi-architecture
+# build the route family below compiles them for 70-real alone (ops/CMakeLists.txt).
+if(NINFER_ARCH_VOLTA)
+  target_sources(ninfer_ops PRIVATE
+    "${CMAKE_CURRENT_LIST_DIR}/nvfp4_volta_qpn_gemm.cu"
+    "${CMAKE_CURRENT_LIST_DIR}/nvfp4_volta_batch.cu"
+    "${CMAKE_CURRENT_LIST_DIR}/nvfp4_prepack_sm70.cu"
+  )
+endif()
